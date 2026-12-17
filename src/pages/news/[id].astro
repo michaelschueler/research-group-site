@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const news = await getCollection('news');
+  return news.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const dateStr = item.data.date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const paperUrl = item.data.paper && /^(https?:|doi:)/.test(item.data.paper)
+  ? item.data.paper.replace(/^doi:/, 'https://doi.org/')
+  : undefined;
+---
+
+<BaseLayout title={item.data.title} description={item.data.description}>
+  <div class="page-title">
+    {item.data.featured && <span class="badge">Highlight</span>}
+    <h1>{item.data.title}</h1>
+    <p>{dateStr}{paperUrl && <> · <a href={paperUrl}>Related paper</a></>}</p>
+  </div>
+
+  <article class="prose">
+    {
+      item.data.image && (
+        <img src={item.data.image} alt={item.data.title} />
+      )
+    }
+    <Content />
+  </article>
+
+  <p style="margin-top: 2rem"><a href="/news/">← All news</a></p>
+</BaseLayout>

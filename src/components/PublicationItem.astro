@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  pub: CollectionEntry<'publications'>;
+}
+
+const { pub } = Astro.props;
+const { title, authors, journal, date, doi, link, abstract, tags } = pub.data;
+const year = date.getFullYear();
+const doiUrl = doi ? `https://doi.org/${doi}` : link;
+const yearStr = year;
+const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<article class="pub-item">
+  <div class="title">
+    {doiUrl ? <a href={doiUrl}>{title}</a> : title}
+  </div>
+  <div class="authors">
+    {authors.map((author, i) => (
+      <>
+        {i > 0 && ', '}
+        <span>{author}</span>
+      </>
+    ))}
+    {' '}({yearStr})
+  </div>
+  <div class="meta-links">
+    {journal && <span class="meta">{journal}</span>}
+    {doiUrl && <a href={doiUrl}>DOI{doi ? `: ${doi}` : ''}</a>}
+    {link && !doi && <a href={link}>Link</a>}
+    <span class="meta">{dateStr}</span>
+    {tags.map((tag) => <span class="badge">{tag}</span>)}
+  </div>
+  {
+    abstract && (
+      <details class="abstract">
+        <summary>Abstract</summary>
+        <p>{abstract}</p>
+      </details>
+    )
+  }
+</article>

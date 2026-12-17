@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { siteConfig } from '../config';
+
+const highlights = (await getCollection('news'))
+  .filter((item) => item.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, siteConfig.home.featuredHighlights);
+
+const recentPubs = (await getCollection('publications'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, siteConfig.home.recentPublications);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <img
+      src="/img/Titelbild_Hedgehogs.jpg"
+      alt="Hedgehog spin texture in a chiral crystal — title figure of our paper on orbital angular momentum monopoles"
+      class="hero-image"
+    />
+    <div class="container">
+      <h1>{siteConfig.name}</h1>
+      <p>{siteConfig.tagline}</p>
+      <a href="/research/">Our research →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>
+        Selected highlights
+        <a class="more" href="/news/">All news →</a>
+      </h2>
+      {
+        highlights.length > 0 ? (
+          <div class="cards">
+            {highlights.map((item) => <NewsCard item={item} />)}
+          </div>
+        ) : (
+          <p class="meta">Mark news items with <code>featured: true</code> to show them here.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>
+        Recent publications
+        <a class="more" href="/publications/">All publications →</a>
+      </h2>
+      {recentPubs.map((pub) => <PublicationItem pub={pub} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>
+        Join us
+      </h2>
+      <p class="prose">
+        We regularly have openings for PhD students and postdocs. Have a look at our
+        <a href="/research/">research</a> and <a href="/publications/">publications</a>, and get in
+        touch if you are interested in working with us.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+
+const pubs = (await getCollection('publications')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// Group publications by year, newest first
+const byYear = new Map<number, typeof pubs>();
+for (const pub of pubs) {
+  const year = pub.data.date.getFullYear();
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(pub);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout title="Publications" description="Peer-reviewed publications of the group.">
+  <div class="page-title">
+    <h1>Publications</h1>
+    <p>Group publications, newest first. Entries are generated from DOIs — see the README.</p>
+  </div>
+
+  {
+    years.map((year) => (
+      <section>
+        <h2 class="pub-year">{year}</h2>
+        {byYear.get(year)!.map((pub) => <PublicationItem pub={pub} />)}
+      </section>
+    ))
+  }
+
+  <p class="meta" style="margin-top: 2rem">
+    Publications are pulled from
+    <a href="https://www.crossref.org/">Crossref</a> using DOIs or ORCID iDs — run
+    <code>npm run fetch:publications</code> or let the monthly GitHub Action open a pull request.
+  </p>
+</BaseLayout>

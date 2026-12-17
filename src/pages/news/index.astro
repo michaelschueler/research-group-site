@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const news = (await getCollection('news')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="News" description="News and research highlights from the group.">
+  <div class="page-title">
+    <h1>News &amp; Highlights</h1>
+    <p>
+      Selected research highlights and group news. Items marked
+      <code>featured: true</code> also appear on the home page.
+    </p>
+  </div>
+
+  <div class="cards">
+    {news.map((item) => <NewsCard item={item} />)}
+  </div>
+</BaseLayout>

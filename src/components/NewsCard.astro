@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  item: CollectionEntry<'news'>;
+}
+
+const { item } = Astro.props;
+const { title, date, description, paper } = item.data;
+const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const paperUrl = paper && /^(https?:|doi:)/.test(paper)
+  ? paper.replace(/^doi:/, 'https://doi.org/')
+  : undefined;
+---
+
+<article class="card">
+  {item.data.image && (
+    <img src={item.data.image} alt={item.data.title} class="card-image" loading="lazy" />
+  )}
+  {item.data.featured && <span class="badge">Highlight</span>}
+  <h3><a href={`/news/${item.id}/`}>{title}</a></h3>
+  <span class="meta">{dateStr}</span>
+  {description && <p class="teaser">{description}</p>}
+  {paperUrl && <a href={paperUrl}>Related paper →</a>}
+</article>

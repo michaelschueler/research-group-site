@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  person: CollectionEntry<'people'>;
+}
+
+const { person } = Astro.props;
+const { name, role, email, website, orcid, photo, startYear, description } = person.data;
+
+const roleLabels: Record<string, string> = {
+  pi: 'Group Leader',
+  postdoc: 'Postdoctoral Researcher',
+  staff: 'Staff Scientist',
+  phd: 'PhD Student',
+  msc: 'Master Student',
+  alumni: 'Alumni',
+};
+---
+
+<article class="person">
+  {photo ? <img src={photo} alt={name} loading="lazy" /> : <img src="/img/avatar-placeholder.svg" alt={name} loading="lazy" />}
+  <div class="info">
+    <h3>
+      {name}
+      <span class="meta"> · {roleLabels[role]}{role === 'alumni' && startYear ? ` (${startYear})` : ''}</span>
+    </h3>
+    <div class="meta">
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+      {email && (website || orcid) && ' · '}
+      {website && <a href={website}>Website</a>}
+      {website && orcid && ' · '}
+      {orcid && <a href={`https://orcid.org/${orcid}`}>ORCID</a>}
+    </div>
+    {description && <p>{description}</p>}
+  </div>
+</article>

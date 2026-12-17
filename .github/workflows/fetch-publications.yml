@@ -1,0 +1,38 @@
+name: Fetch new publications
+
+# Monthly: pull new publications from Crossref (DOIs / ORCID iDs listed in
+# scripts/publications-input.json) and open a pull request with the
+# auto-generated Markdown entries for review.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch publications from Crossref
+        env:
+          CROSSREF_MAILTO: ${{ secrets.CROSSREF_MAILTO }}
+        run: node scripts/fetch-publications.mjs
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'content: fetch new publications from Crossref'
+          title: 'New publications from Crossref'
+          body: |
+            Automated publication sync. Review the generated entries in
+            `src/content/publications/`, edit abstracts/tags if you like, then merge.
+          branch: content/publications-sync
+          delete-branch: true

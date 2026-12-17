@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PersonCard from '../components/PersonCard.astro';
+
+const roleOrder = ['pi', 'postdoc', 'staff', 'phd', 'msc', 'alumni'] as const;
+const roleTitles: Record<string, string> = {
+  pi: 'Group Leader',
+  postdoc: 'Postdoctoral Researchers',
+  staff: 'Staff Scientists',
+  phd: 'PhD Students',
+  msc: 'Master Students',
+  alumni: 'Alumni',
+};
+
+const people = await getCollection('people');
+
+const byRole = new Map<string, typeof people>();
+for (const person of people) {
+  const role = person.data.role;
+  if (!byRole.has(role)) byRole.set(role, []);
+  byRole.get(role)!.push(person);
+}
+---
+
+<BaseLayout title="People" description="Current and former group members.">
+  <div class="page-title">
+    <h1>People</h1>
+    <p>
+      Profiles are maintained by hand — add one Markdown file per person in
+      <code>src/content/people/</code>.
+    </p>
+  </div>
+
+  {
+    roleOrder
+      .filter((role) => byRole.has(role))
+      .map((role) => (
+        <section>
+          <h2 class="role-heading">{roleTitles[role]}</h2>
+          {byRole
+            .get(role)!
+            .sort((a, b) => a.data.name.localeCompare(b.data.name))
+            .map((person) => <PersonCard person={person} />)}
+        </section>
+      ))
+  }
+</BaseLayout>
