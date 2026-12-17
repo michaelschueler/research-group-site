@@ -11,6 +11,15 @@ const highlights = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, siteConfig.home.featuredHighlights);
 
+// Regular news only: featured items already appear as highlight cards below.
+const latestNews = (await getCollection('news'))
+  .filter((item) => !item.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, siteConfig.home.latestNews);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 const recentPubs = (await getCollection('publications'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, siteConfig.home.recentPublications);
@@ -26,11 +35,34 @@ const recentPubs = (await getCollection('publications'))
     <ResearchFigure />
   </section>
 
+  {
+    latestNews.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2>
+            Our latest news
+            <a class="more" href="/news/">See all news</a>
+          </h2>
+          <ul class="latest-news">
+            {latestNews.map((item) => (
+              <li>
+                <time class="meta" datetime={item.data.date.toISOString().slice(0, 10)}>
+                  {formatDate(item.data.date)}
+                </time>
+                <a href={`/news/${item.id}/`}>{item.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
   <section class="section">
     <div class="container">
       <h2>
         Selected highlights
-        <a class="more" href="/news/">See all news</a>
+        {latestNews.length === 0 && <a class="more" href="/news/">See all news</a>}
       </h2>
       {
         highlights.length > 0 ? (
@@ -76,5 +108,31 @@ const recentPubs = (await getCollection('publications'))
 
   .home-hero .container {
     padding: 0 0 1.8rem;
+  }
+
+  .latest-news {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .latest-news li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .latest-news li:last-child {
+    border-bottom: none;
+  }
+
+  @media (max-width: 640px) {
+    .latest-news li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.1rem;
+    }
   }
 </style>

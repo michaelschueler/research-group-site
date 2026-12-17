@@ -20,6 +20,7 @@ export const siteConfig = {
   // How many featured highlights and recent papers to show on the home page
   home: {
     featuredHighlights: 3,
+    latestNews: 3,
     recentPublications: 5,
   },
 };
