@@ -2,5 +2,5 @@
 name: "Joël Morf"
 role: alumni
 startYear: 2023
-description: "M.Sc. student 2023–2024."
+description: "Joël worked on the theory of Floquet engineering in materials, including graphene and black phosphorous."
 ---

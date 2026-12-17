@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PersonCard from '../components/PersonCard.astro';
 
-const roleOrder = ['pi', 'postdoc', 'staff', 'phd', 'msc', 'alumni'] as const;
+const roleOrder = ['pi', 'staff', 'postdoc', 'phd', 'msc', 'alumni'] as const;
 const roleTitles: Record<string, string> = {
   pi: 'Group Leader',
   postdoc: 'Postdoctoral Researchers',
@@ -26,11 +26,16 @@ for (const person of people) {
 <BaseLayout title="People" description="Current and former group members.">
   <div class="page-title">
     <h1>People</h1>
-    <p>
-      Profiles are maintained by hand — add one Markdown file per person in
-      <code>src/content/people/</code>.
-    </p>
   </div>
+
+  <img
+    class="group-photo"
+    src="/img/group_picture.webp"
+    alt="The group together on a staircase"
+    width="1600"
+    height="1200"
+    fetchpriority="high"
+  />
 
   {
     roleOrder
@@ -46,3 +51,16 @@ for (const person of people) {
       ))
   }
 </BaseLayout>
+
+<style>
+  .group-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: 10px;
+    margin-bottom: 0.6rem;
+  }
+</style>
