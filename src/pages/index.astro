@@ -23,6 +23,7 @@ const formatDate = (date: Date) =>
 const recentPubs = (await getCollection('publications'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, siteConfig.home.recentPublications);
+import { url } from '../utils/url';
 ---
 
 <BaseLayout>
@@ -30,7 +31,7 @@ const recentPubs = (await getCollection('publications'))
     <div class="container">
       <h1>{siteConfig.name}</h1>
       <p>{siteConfig.tagline}</p>
-      <a href="/research/">Read about our research</a>
+      <a href={url('/research/')}>Read about our research</a>
     </div>
     <ResearchFigure />
   </section>
@@ -41,7 +42,7 @@ const recentPubs = (await getCollection('publications'))
         <div class="container">
           <h2>
             Our latest news
-            <a class="more" href="/news/">See all news</a>
+            <a class="more" href={url('/news/')}>See all news</a>
           </h2>
           <ul class="latest-news">
             {latestNews.map((item) => (
@@ -49,7 +50,7 @@ const recentPubs = (await getCollection('publications'))
                 <time class="meta" datetime={item.data.date.toISOString().slice(0, 10)}>
                   {formatDate(item.data.date)}
                 </time>
-                <a href={`/news/${item.id}/`}>{item.data.title}</a>
+                <a href={url(`/news/${item.id}/`)}>{item.data.title}</a>
               </li>
             ))}
           </ul>
@@ -64,7 +65,7 @@ const recentPubs = (await getCollection('publications'))
         <div class="container">
           <h2>
             Selected highlights
-            {latestNews.length === 0 && <a class="more" href="/news/">See all news</a>}
+            {latestNews.length === 0 && <a class="more" href={url('/news/')}>See all news</a>}
           </h2>
           <div class="cards">
             {highlights.map((item) => <NewsCard item={item} />)}
@@ -78,7 +79,7 @@ const recentPubs = (await getCollection('publications'))
     <div class="container">
       <h2>
         Recent publications
-        <a class="more" href="/publications/">See all publications</a>
+        <a class="more" href={url('/publications/')}>See all publications</a>
       </h2>
       {recentPubs.map((pub) => <PublicationItem pub={pub} />)}
     </div>
@@ -91,7 +92,7 @@ const recentPubs = (await getCollection('publications'))
       </h2>
       <p class="prose">
         We regularly have openings for PhD students and postdocs. Have a look at our
-        <a href="/research/">research</a> and <a href="/publications/">publications</a>, and get in
+        <a href={url('/research/')}>research</a> and <a href={url('/publications/')}>publications</a>, and get in
         touch if you are interested in working with us.
       </p>
     </div>

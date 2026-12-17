@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '../config';
+import { url, pathWithoutBase } from '../utils/url';
 
 const nav = [
   { href: '/', label: 'Home' },
@@ -10,19 +11,22 @@ const nav = [
   { href: '/news/', label: 'News' },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
-const isHome = Astro.url.pathname === '/';
+const pagePath = pathWithoutBase(Astro.url.pathname);
+const currentPath = pagePath.replace(/\/$/, '') + '/';
+const isHome = currentPath === '/';
+// The banner lives in public/img; its URL needs the base, so it is set here, not in CSS.
+const bannerStyle = `--header-banner: url('${url('/img/header_banner.webp')}')`;
 ---
 
-<header class="site-header">
+<header class="site-header" style={bannerStyle}>
   <div class="container">
-    <a href="/" class="site-title">{siteConfig.name}</a>
+    <a href={url('/')} class="site-title">{siteConfig.name}</a>
     <nav class="site-nav">
       {
         nav.map((item) => {
           const active = isHome ? item.href === '/' : item.href !== '/' && currentPath.startsWith(item.href);
           return (
-            <a href={item.href} aria-current={active ? 'page' : undefined}>
+            <a href={url(item.href)} aria-current={active ? 'page' : undefined}>
               {item.label}
             </a>
           );

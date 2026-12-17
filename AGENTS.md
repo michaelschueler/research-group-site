@@ -83,6 +83,14 @@ and why it matters.
 and `links` (`label` + `href`, source code first). Take the language, license and description from
 the repository itself (GitHub API / README); do not guess them.
 
+## Links and image paths (the site lives under `/research-group-site/`)
+
+The site is served from `https://michaelschueler.github.io/research-group-site/` (`base` in
+`astro.config.mjs`). In `.astro` files, wrap every site-internal path in `url()` from
+`src/utils/url.ts`, e.g. `href={url('/research/')}`, `src={url('/img/x.webp')}`. A bare
+`href="/research/"` breaks on the live site. Content files (`src/content/**`) keep plain paths
+such as `image: "/img/x.webp"`; the components add the prefix when rendering them.
+
 ## Images and illustrations
 
 - The research illustrations live in `Illustrations/` (git-ignored, local only). The site uses

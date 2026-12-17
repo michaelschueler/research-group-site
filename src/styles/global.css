@@ -100,7 +100,7 @@ a:active {
 /* ---------- Header ---------- */
 .site-header {
   /* Banner made by Illustrations/header_banner/make_header_banner.py */
-  background: var(--rf-bg-bottom) url('/img/header_banner.webp') center / cover no-repeat;
+  background: var(--rf-bg-bottom) var(--header-banner, none) center / cover no-repeat;
   text-shadow: 0 1px 6px var(--rf-bg-bottom);
   position: sticky;
   top: 0;

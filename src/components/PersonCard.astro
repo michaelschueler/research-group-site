@@ -16,10 +16,11 @@ const roleLabels: Record<string, string> = {
   msc: 'Master Student',
   alumni: 'Alumni',
 };
+import { url } from '../utils/url';
 ---
 
 <article class="person">
-  {photo ? <img src={photo} alt={name} loading="lazy" /> : <img src="/img/avatar-placeholder.svg" alt={name} loading="lazy" />}
+  {photo ? <img src={url(photo)} alt={name} loading="lazy" /> : <img src={url('/img/avatar-placeholder.svg')} alt={name} loading="lazy" />}
   <div class="info">
     <h3>{name}</h3>
     <div class="meta person-role">

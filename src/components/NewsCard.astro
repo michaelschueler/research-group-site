@@ -13,19 +13,20 @@ const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long'
 const paperUrl = paper && /^(https?:|doi:)/.test(paper)
   ? paper.replace(/^doi:/, 'https://doi.org/')
   : undefined;
+import { url } from '../utils/url';
 ---
 
 <article class="card">
   {item.data.image && (
     <img
-      src={item.data.image}
+      src={url(item.data.image)}
       alt={item.data.title}
       class="card-image"
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : undefined}
     />
   )}
-  <h3><a href={`/news/${item.id}/`}>{title}</a></h3>
+  <h3><a href={url(`/news/${item.id}/`)}>{title}</a></h3>
   <span class="meta">{dateStr}{item.data.featured && ', research highlight'}</span>
   {description && <p class="teaser">{description}</p>}
   {paperUrl && <a href={paperUrl}>Read the related paper</a>}

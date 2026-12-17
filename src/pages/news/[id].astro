@@ -20,6 +20,7 @@ const dateStr = item.data.date.toLocaleDateString('en-GB', {
 const paperUrl = item.data.paper && /^(https?:|doi:)/.test(item.data.paper)
   ? item.data.paper.replace(/^doi:/, 'https://doi.org/')
   : undefined;
+import { url } from '../../utils/url';
 ---
 
 <BaseLayout title={item.data.title} description={item.data.description}>
@@ -32,11 +33,11 @@ const paperUrl = item.data.paper && /^(https?:|doi:)/.test(item.data.paper)
   <article class="prose">
     {
       item.data.image && (
-        <img src={item.data.image} alt={item.data.title} />
+        <img src={url(item.data.image)} alt={item.data.title} />
       )
     }
     <Content />
   </article>
 
-  <p style="margin-top: 2rem"><a href="/news/">See all news</a></p>
+  <p style="margin-top: 2rem"><a href={url('/news/')}>See all news</a></p>
 </BaseLayout>

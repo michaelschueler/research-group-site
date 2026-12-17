@@ -21,6 +21,7 @@ for (const person of people) {
   if (!byRole.has(role)) byRole.set(role, []);
   byRole.get(role)!.push(person);
 }
+import { url } from '../utils/url';
 ---
 
 <BaseLayout title="People" description="Current and former group members.">
@@ -30,7 +31,7 @@ for (const person of people) {
 
   <img
     class="group-photo"
-    src="/img/group_photo_2.webp"
+    src={url('/img/group_photo_2.webp')}
     alt="The group together on a staircase"
     width="1592"
     height="801"

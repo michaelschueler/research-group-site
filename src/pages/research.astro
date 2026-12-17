@@ -78,6 +78,7 @@ const themes = [
     ],
   },
 ];
+import { url } from '../utils/url';
 ---
 
 <BaseLayout title="Research" description="Research themes of the group.">
@@ -100,7 +101,7 @@ const themes = [
           <h2>{theme.title}</h2>
           <img
             class="theme-image"
-            src={theme.image}
+            src={url(theme.image)}
             alt={theme.alt}
             width="1200"
             height="750"
@@ -124,8 +125,8 @@ const themes = [
     }
 
     <p>
-      See our <a href="/publications/">publications</a> for details, or browse the
-      <a href="/news/">research highlights</a> for selected results.
+      See our <a href={url('/publications/')}>publications</a> for details, or browse the
+      <a href={url('/news/')}>research highlights</a> for selected results.
     </p>
   </article>
 </BaseLayout>

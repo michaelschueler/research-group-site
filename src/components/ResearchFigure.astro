@@ -36,6 +36,7 @@ const control = {
   alt: 'Light dresses a Dirac cone into Floquet replica bands',
   caption: 'Floquet engineering',
 };
+import { url } from '../utils/url';
 ---
 
 <figure class="rf" aria-labelledby="rf-title">
@@ -46,8 +47,8 @@ const control = {
       <h3>Simulation</h3>
       {
         simulation.map((t) => (
-          <a class="rf-tile" href="/research/">
-            <img src={t.src} alt={t.alt} width="1200" height="750" decoding="async" />
+          <a class="rf-tile" href={url('/research/')}>
+            <img src={url(t.src)} alt={t.alt} width="1200" height="750" decoding="async" />
             <span>{t.caption}</span>
           </a>
         ))
@@ -71,8 +72,8 @@ const control = {
       <h3>Spectroscopy</h3>
       {
         spectroscopy.map((t) => (
-          <a class="rf-tile" href="/research/">
-            <img src={t.src} alt={t.alt} width="1200" height="750" decoding="async" />
+          <a class="rf-tile" href={url('/research/')}>
+            <img src={url(t.src)} alt={t.alt} width="1200" height="750" decoding="async" />
             <span>{t.caption}</span>
           </a>
         ))
@@ -81,8 +82,8 @@ const control = {
 
     <div class="rf-col rf-ctrl">
       <h3>Control</h3>
-      <a class="rf-tile" href="/research/">
-        <img src={control.src} alt={control.alt} width="1200" height="750" decoding="async" />
+      <a class="rf-tile" href={url('/research/')}>
+        <img src={url(control.src)} alt={control.alt} width="1200" height="750" decoding="async" />
         <span>{control.caption}</span>
       </a>
     </div>
