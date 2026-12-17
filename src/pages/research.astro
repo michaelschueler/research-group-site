@@ -7,6 +7,8 @@ import { siteConfig } from '../config';
 const themes = [
   {
     title: 'Theory and first-principles simulation of spectroscopies',
+    image: '/img/02_arpes_3d.webp',
+    alt: 'A photon ejects electrons from a honeycomb lattice, mapping its band dispersion',
     description:
       'We develop and apply first-principles methods to simulate photoemission and X-ray spectra of quantum materials — from tight-binding models built on Wannier functions with gauge-consistent light–matter coupling to Kohn–Sham scattering-state approaches for ARPES. A particular focus is on dichroic observables (CD-ARPES, time-resolved differential absorption, circular dichroism in RIXS) and on understanding what they actually measure: orbital and spin textures, Berry curvature, and the role of matrix-element and interference effects.',
     papers: [
@@ -19,6 +21,8 @@ const themes = [
   },
   {
     title: 'Ultrafast dynamics in solids',
+    image: '/img/04_timeresolved_3d.webp',
+    alt: 'A pump pulse creates an electron–hole pair that a delayed probe pulse detects',
     description:
       'How do electrons, phonons, and collective modes respond to intense short laser pulses — from subcycle build-up of light-dressed bands to relaxation on picosecond and longer timescales? We combine nonequilibrium Green’s-function and quantum-kinetic simulations with time-resolved experiments (trARPES, THz spectroscopy, time- and momentum-resolved X-ray scattering at SwissFEL), often using large-scale computing resources at CSCS, to track the flow of energy and momentum in driven solids.',
     papers: [
@@ -32,6 +36,8 @@ const themes = [
   },
   {
     title: 'Microscopic degrees of freedom from theory and experiment',
+    image: '/img/03_xray_3d.webp',
+    alt: 'Incoming and outgoing X-ray photons scattering off d orbitals in an octahedron',
     description:
       'We image microscopic degrees of freedom — orbital-angular-momentum textures in chiral crystals, spin and valley textures of surface and quantum-well states, and the fingerprints that distinguish a Mott insulator from a band insulator — by combining dichroic photoemission and X-ray experiments with first-principles and model calculations, in close collaboration with experimental groups at PSI/SwissFEL and beyond.',
     papers: [
@@ -44,6 +50,8 @@ const themes = [
   },
   {
     title: 'Floquet engineering and light-driven states',
+    image: '/img/05_floquet_3d.webp',
+    alt: 'Light dresses a Dirac cone into Floquet replica bands',
     description:
       'Periodic driving can dress electronic states into Floquet–Bloch states with new symmetries and topology. We study how these states form on subcycle timescales, how robust they are against scattering and decoherence, how heating can be suppressed by multicolor driving, and how the states can be detected and steered spectroscopically — in graphene, transition-metal dichalcogenides, black phosphorus, and beyond.',
     papers: [
@@ -58,6 +66,8 @@ const themes = [
   },
   {
     title: 'Method development for nonequilibrium many-body physics',
+    image: '/img/01_negf_3d.webp',
+    alt: 'Two-time Green’s function on the Kadanoff–Baym contour',
     description:
       'Underpinning our simulations is the open-source NESSi package for nonequilibrium Green’s functions on the Kadanoff–Baym contour, together with techniques that push to long times and large systems — memory-time truncation, and tensor-train compression with dynamic mode decomposition — plus benchmarked workflows that connect microscopic models to spectroscopic observables.',
     papers: [
@@ -85,9 +95,18 @@ const themes = [
     </p>
 
     {
-      themes.map((theme) => (
-        <section>
+      themes.map((theme, i) => (
+        <section class="theme">
           <h2>{theme.title}</h2>
+          <img
+            class="theme-image"
+            src={theme.image}
+            alt={theme.alt}
+            width="1200"
+            height="750"
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
           <p>{theme.description}</p>
           {theme.papers && (
             <p class="selected-papers">
@@ -110,3 +129,25 @@ const themes = [
     </p>
   </article>
 </BaseLayout>
+
+<style>
+  .theme {
+    display: flow-root;
+  }
+
+  .theme-image {
+    float: right;
+    width: 44%;
+    height: auto;
+    margin: 0.3rem 0 0.8rem 1.2rem;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .theme-image {
+      float: none;
+      width: 100%;
+      margin: 0 0 0.8rem;
+    }
+  }
+</style>

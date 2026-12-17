@@ -14,3 +14,6 @@ npm-debug.log*
 
 # macOS
 .DS_Store
+
+# source illustrations and their scripts (large; not deployed)
+Illustrations/

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsCard from '../components/NewsCard.astro';
 import PublicationItem from '../components/PublicationItem.astro';
+import ResearchFigure from '../components/ResearchFigure.astro';
 import { siteConfig } from '../config';
 
 const highlights = (await getCollection('news'))
@@ -16,24 +17,20 @@ const recentPubs = (await getCollection('publications'))
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <img
-      src="/img/Titelbild_Hedgehogs.jpg"
-      alt="Hedgehog spin texture in a chiral crystal — title figure of our paper on orbital angular momentum monopoles"
-      class="hero-image"
-    />
+  <section class="hero home-hero">
     <div class="container">
       <h1>{siteConfig.name}</h1>
       <p>{siteConfig.tagline}</p>
-      <a href="/research/">Our research →</a>
+      <a href="/research/">Read about our research</a>
     </div>
+    <ResearchFigure />
   </section>
 
   <section class="section">
     <div class="container">
       <h2>
         Selected highlights
-        <a class="more" href="/news/">All news →</a>
+        <a class="more" href="/news/">See all news</a>
       </h2>
       {
         highlights.length > 0 ? (
@@ -51,7 +48,7 @@ const recentPubs = (await getCollection('publications'))
     <div class="container">
       <h2>
         Recent publications
-        <a class="more" href="/publications/">All publications →</a>
+        <a class="more" href="/publications/">See all publications</a>
       </h2>
       {recentPubs.map((pub) => <PublicationItem pub={pub} />)}
     </div>
@@ -70,3 +67,14 @@ const recentPubs = (await getCollection('publications'))
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* The banner image used to supply the top spacing; give the text its own room. */
+  .home-hero {
+    padding-top: 2.4rem;
+  }
+
+  .home-hero .container {
+    padding: 0 0 1.8rem;
+  }
+</style>

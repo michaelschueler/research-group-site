@@ -7,6 +7,16 @@
   --bg-soft: #f4f6f8;
   --border: #e2e7ec;
   --max-width: 960px;
+  /* Front-page research figure, palette taken from the illustrations */
+  --rf-bg-top: #1c2a4d;
+  --rf-bg-bottom: #0d1428;
+  --rf-text: #e8edf5;
+  --rf-muted: #a9b6cc;
+  --rf-line: rgba(232, 237, 245, 0.14);
+  --rf-orange: #f2a06b;
+  --rf-cyan: #8fd3e6;
+  --rf-rose: #f4a8a0;
+  --rf-focus: #ffd58a;
   --font-sans:
     system-ui,
     -apple-system,
@@ -44,6 +54,27 @@ a:hover {
   text-decoration: underline;
 }
 
+a:active {
+  color: var(--text);
+}
+
+/* Keyboard focus: an instant ring on every link and control */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* On the dark header, the ring and pressed state need light colours */
+.site-header :focus-visible {
+  outline-color: var(--rf-focus);
+}
+
+.site-header .site-title:active,
+.site-header .site-nav a:active {
+  color: var(--rf-orange);
+}
+
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -52,8 +83,9 @@ a:hover {
 
 /* ---------- Header ---------- */
 .site-header {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  /* Banner made by Illustrations/header_banner/make_header_banner.py */
+  background: var(--rf-bg-bottom) url('/img/header_banner.webp') center / cover no-repeat;
+  text-shadow: 0 1px 6px var(--rf-bg-bottom);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -65,19 +97,19 @@ a:hover {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding-top: 0.9rem;
-  padding-bottom: 0.9rem;
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
 }
 
 .site-title {
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--text);
+  color: var(--rf-text);
 }
 
 .site-title:hover {
   text-decoration: none;
-  color: var(--accent);
+  color: var(--rf-orange);
 }
 
 .site-nav {
@@ -87,13 +119,13 @@ a:hover {
 }
 
 .site-nav a {
-  color: var(--text-muted);
+  color: var(--rf-muted);
   font-size: 0.95rem;
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current='page'] {
-  color: var(--accent);
+  color: var(--rf-text);
   text-decoration: none;
 }
 

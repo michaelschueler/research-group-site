@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// To add a package, append an entry below. `links` are shown in order.
+const packages = [
+  {
+    name: 'NESSi',
+    summary: 'Nonequilibrium Green’s functions for quantum many-body dynamics',
+    language: 'C++',
+    license: 'MPL-2.0',
+    description:
+      'The NonEquilibrium Systems SImulation package solves the Kadanoff–Baym equations for nonequilibrium Green’s functions. It is the platform for our simulations of laser-driven dynamics in solids, from nonequilibrium GW to nonequilibrium dynamical mean-field theory. Version 2.0 adds memory-time truncation for long-time dynamics and support for nonequilibrium steady states.',
+    links: [
+      { label: 'Source code on GitHub', href: 'https://github.com/nessi-cntr/nessi' },
+      { label: 'NESSi paper (Comput. Phys. Commun. 2020)', href: 'https://doi.org/10.1016/j.cpc.2020.107484' },
+      { label: 'NESSi 2.0 paper (Comput. Phys. Commun. 2027)', href: 'https://doi.org/10.1016/j.cpc.2026.110456' },
+    ],
+  },
+  {
+    name: 'SciTools',
+    summary: 'Numerical building blocks for scientific Fortran codes',
+    language: 'Fortran',
+    license: 'MPL-2.0',
+    description:
+      'A self-contained Fortran library of mathematical and numerical tools: linear algebra and iterative solvers, quadrature, B-splines, ODE and time-evolution integrators, special functions, HDF5 input and output, and MPI-distributed arrays. It is the numerical foundation of our higher-level simulation codes.',
+    links: [{ label: 'Source code on GitHub', href: 'https://github.com/michaelschueler/scitools' }],
+  },
+  {
+    name: 'atomic-femdvr',
+    summary: 'Kohn–Sham solver for isolated atoms',
+    language: 'Python',
+    license: 'MIT',
+    description:
+      'Solves the atomic Kohn–Sham equation with the finite-element discrete variable representation (FE-DVR), for all-electron atoms and for pseudo-atoms with norm-conserving pseudopotentials. It produces confined atomic orbitals for use as localized basis functions or projectors, and scattering phase shifts and dipole matrix elements for photoemission calculations.',
+    links: [
+      { label: 'Source code on GitHub', href: 'https://github.com/michaelschueler/atomic-femdvr' },
+      { label: 'Documentation', href: 'https://atomic-femdvr.readthedocs.io/en/latest/' },
+      { label: 'Install from PyPI', href: 'https://pypi.org/project/atomic_femdvr' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Software" description="Open-source software developed by the group.">
+  <div class="page-title">
+    <h1>Software</h1>
+    <p>Open-source codes we develop and use in our research.</p>
+  </div>
+
+  <div class="prose">
+    {
+      packages.map((pkg) => (
+        <section class="package">
+          <h2>{pkg.name}</h2>
+          <p class="package-summary">{pkg.summary}</p>
+          <p class="meta">
+            Written in {pkg.language}, released under the {pkg.license} license.
+          </p>
+          <p>{pkg.description}</p>
+          <ul class="package-links">
+            {pkg.links.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .package {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .package:last-child {
+    border-bottom: none;
+  }
+
+  .package h2 {
+    margin-bottom: 0.1rem;
+  }
+
+  .package-summary {
+    margin: 0 0 0.2rem;
+    font-weight: 600;
+  }
+
+  .package .meta {
+    margin-top: 0;
+  }
+
+  .package-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+</style>
