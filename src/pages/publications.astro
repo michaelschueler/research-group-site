@@ -20,7 +20,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 <BaseLayout title="Publications" description="Peer-reviewed publications of the group.">
   <div class="page-title">
     <h1>Publications</h1>
-    <p>Group publications, newest first. Entries are generated from DOIs — see the README.</p>
+    <p>Publications from the group, newest first.</p>
   </div>
 
   {
@@ -32,9 +32,4 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
     ))
   }
 
-  <p class="meta" style="margin-top: 2rem">
-    Publications are pulled from
-    <a href="https://www.crossref.org/">Crossref</a> using DOIs or ORCID iDs — run
-    <code>npm run fetch:publications</code> or let the monthly GitHub Action open a pull request.
-  </p>
 </BaseLayout>

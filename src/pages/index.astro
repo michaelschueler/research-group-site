@@ -58,23 +58,21 @@ const recentPubs = (await getCollection('publications'))
     )
   }
 
-  <section class="section">
-    <div class="container">
-      <h2>
-        Selected highlights
-        {latestNews.length === 0 && <a class="more" href="/news/">See all news</a>}
-      </h2>
-      {
-        highlights.length > 0 ? (
+  {
+    highlights.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2>
+            Selected highlights
+            {latestNews.length === 0 && <a class="more" href="/news/">See all news</a>}
+          </h2>
           <div class="cards">
             {highlights.map((item) => <NewsCard item={item} />)}
           </div>
-        ) : (
-          <p class="meta">Mark news items with <code>featured: true</code> to show them here.</p>
-        )
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section">
     <div class="container">

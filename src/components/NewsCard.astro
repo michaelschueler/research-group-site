@@ -3,9 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   item: CollectionEntry<'news'>;
+  /** Load the image right away (for the first card on a page). */
+  eager?: boolean;
 }
 
-const { item } = Astro.props;
+const { item, eager = false } = Astro.props;
 const { title, date, description, paper } = item.data;
 const dateStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const paperUrl = paper && /^(https?:|doi:)/.test(paper)
@@ -15,11 +17,16 @@ const paperUrl = paper && /^(https?:|doi:)/.test(paper)
 
 <article class="card">
   {item.data.image && (
-    <img src={item.data.image} alt={item.data.title} class="card-image" loading="lazy" />
+    <img
+      src={item.data.image}
+      alt={item.data.title}
+      class="card-image"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
   )}
-  {item.data.featured && <span class="badge">Highlight</span>}
   <h3><a href={`/news/${item.id}/`}>{title}</a></h3>
-  <span class="meta">{dateStr}</span>
+  <span class="meta">{dateStr}{item.data.featured && ', research highlight'}</span>
   {description && <p class="teaser">{description}</p>}
-  {paperUrl && <a href={paperUrl}>Related paper →</a>}
+  {paperUrl && <a href={paperUrl}>Read the related paper</a>}
 </article>

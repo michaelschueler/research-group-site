@@ -8,7 +8,7 @@ export const siteConfig = {
     'Computational condensed-matter physics — first-principles modeling, ultrafast dynamics, and spectroscopy of quantum materials.',
   department: 'Department of Physics',
   institution: 'University of Fribourg & Paul Scherrer Institute',
-  email: 'michael.schueler@unifr.ch',
+  email: 'michael.schueler@psi.ch',
   address: 'Chemin du Musée 3, CH-1700 Fribourg, Switzerland',
   // Optional links shown in the footer (set to '' to hide)
   links: {

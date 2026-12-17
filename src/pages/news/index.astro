@@ -11,13 +11,10 @@ const news = (await getCollection('news')).sort(
 <BaseLayout title="News" description="News and research highlights from the group.">
   <div class="page-title">
     <h1>News &amp; Highlights</h1>
-    <p>
-      Selected research highlights and group news. Items marked
-      <code>featured: true</code> also appear on the home page.
-    </p>
+    <p>Research highlights and news from the group.</p>
   </div>
 
   <div class="cards">
-    {news.map((item) => <NewsCard item={item} />)}
+    {news.map((item, i) => <NewsCard item={item} eager={i === 0} />)}
   </div>
 </BaseLayout>

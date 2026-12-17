@@ -21,17 +21,19 @@ const roleLabels: Record<string, string> = {
 <article class="person">
   {photo ? <img src={photo} alt={name} loading="lazy" /> : <img src="/img/avatar-placeholder.svg" alt={name} loading="lazy" />}
   <div class="info">
-    <h3>
-      {name}
-      <span class="meta"> · {roleLabels[role]}{role === 'alumni' && startYear ? ` (${startYear})` : ''}</span>
-    </h3>
-    <div class="meta">
-      {email && <a href={`mailto:${email}`}>{email}</a>}
-      {email && (website || orcid) && ' · '}
-      {website && <a href={website}>Website</a>}
-      {website && orcid && ' · '}
-      {orcid && <a href={`https://orcid.org/${orcid}`}>ORCID</a>}
+    <h3>{name}</h3>
+    <div class="meta person-role">
+      {roleLabels[role]}{role === 'alumni' && startYear ? ` (${startYear})` : ''}
     </div>
+    {
+      (email || website || orcid) && (
+        <div class="meta person-links">
+          {email && <a href={`mailto:${email}`}>{email}</a>}
+          {website && <a href={website}>Website</a>}
+          {orcid && <a href={`https://orcid.org/${orcid}`}>ORCID</a>}
+        </div>
+      )
+    }
     {description && <p>{description}</p>}
   </div>
 </article>

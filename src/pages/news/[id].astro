@@ -24,9 +24,9 @@ const paperUrl = item.data.paper && /^(https?:|doi:)/.test(item.data.paper)
 
 <BaseLayout title={item.data.title} description={item.data.description}>
   <div class="page-title">
-    {item.data.featured && <span class="badge">Highlight</span>}
     <h1>{item.data.title}</h1>
-    <p>{dateStr}{paperUrl && <> · <a href={paperUrl}>Related paper</a></>}</p>
+    <p>{dateStr}{item.data.featured && ', research highlight'}</p>
+    {paperUrl && <p><a href={paperUrl}>Read the related paper</a></p>}
   </div>
 
   <article class="prose">
@@ -38,5 +38,5 @@ const paperUrl = item.data.paper && /^(https?:|doi:)/.test(item.data.paper)
     <Content />
   </article>
 
-  <p style="margin-top: 2rem"><a href="/news/">← All news</a></p>
+  <p style="margin-top: 2rem"><a href="/news/">See all news</a></p>
 </BaseLayout>
